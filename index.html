@@ -407,6 +407,11 @@ const WORKSHOPS = [
     lernen:["Tägliche Übungen vorschlagen lassen, passend zu Alter und Beweglichkeit","Erinnerungen am Handy einrichten: Bewegen, Trinken, Pause machen","Wochenpläne für Bewegung und ausgewogene Ernährung erstellen","Rezeptideen für gesunde, einfache Küche bekommen"],
     bekommen:["Deinen persönlichen Fit-Plan am Handy","Spickzettel mit Fitness- und Ernährungs-Prompts"],
     fuer:"Alle, die fitter werden möchten, ohne Abo und ohne Studio. Bei Beschwerden vorher mit der Ärztin oder dem Arzt abklären." },
+  { id:"mond", kat:"Natur & Brauchtum", titel:"Mit dem Mond durchs Jahr", neu:true,
+    pitch:"Mondphasen verstehen, deinen eigenen Mondkalender erstellen und Garten, Haushalt & Wohlfühlzeiten danach planen – wenn du magst.",
+    lernen:["Mondphasen einfach erklärt: Neumond, Vollmond, zu- und abnehmender Mond","Deinen persönlichen Mondkalender als Erinnerung am Handy anlegen","Garten- und Pflanzarbeiten nach dem Mondkalender planen","Den Vollmond mit dem Handy schön fotografieren","Bräuche, Mythen und was die Wissenschaft dazu sagt"],
+    bekommen:["Deinen persönlichen Mondkalender mit Erinnerungen am Handy","Spickzettel mit Mond-Prompts"],
+    fuer:"Alle, die gern im Garten werken, nach dem Mondkalender leben oder einfach neugierig auf den Mond sind." },
   { id:"website", kat:"Für Fortgeschrittene", titel:"Bau deine eigene Website mit KI", neu:true,
     pitch:"Eine eigene Website für Hobby, Verein, Familie oder ein kleines Business, ganz ohne Programmieren.",
     lernen:["Texte und Aufbau mit der KI entwickeln","Eine einfache Seite mit einem Baukasten erstellen","Fotos und Kontaktdaten richtig einbauen","Worauf man rechtlich achten muss (Impressum)"],
@@ -463,6 +468,7 @@ const ICONS={
   geschichte:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l6-5 5 4 3-2 4 3"/>',
   gesundheit:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
   fit:'<circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M10 10l3-2 3 4 3 1M11 15l-1-5-4 2"/>',
+  mond:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   website:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/>'
 };
 document.getElementById("ws").innerHTML=WORKSHOPS.map((w,i)=>`
