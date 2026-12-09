@@ -357,6 +357,7 @@ dialog.gf::backdrop{background:rgba(28,26,25,.55)}
 /* =========================================================
    HIER ÄNDERN: Workshops, Angebote und Fragen.
    Einfach Text zwischen den Anführungszeichen anpassen.
+   Ein ! am Anfang eines Angebots-Punkts schreibt ihn fett.
    ========================================================= */
 const KONTAKT_MAIL = "manuela.riederer@gmx.at";
 
@@ -424,7 +425,7 @@ const ANGEBOTE = [
     knopf:"1:1 verschenken", betreff:"Gutschein 1:1 zu Hause", gutschein:"einzel" },
   { titel:"KI-Workshop-Party", sub:"Gemütlich mit Freundinnen und Freunden", tag:"",
     preise:[["49 €","pro Gast + Fahrtkosten"]],
-    punkte:["2,5 Stunden bei dir zu Hause","Ab 5 Gästen, jede:r mit eigenem Handy","Die Gruppe wählt das Thema","Gastgeber:in ab 7 Gästen gratis","Ideal für Geburtstage, Kränzchen und Pensionistentreffen"],
+    punkte:["2,5 Stunden bei dir zu Hause","Ab 5 Gästen, jede:r mit eigenem Handy","Die Gruppe wählt das Thema","!Gastgeber:in ab 7 Gästen gratis","Ideal für Geburtstage, Kränzchen und Pensionistentreffen"],
     knopf:"Party anfragen", betreff:"Anfrage KI-Workshop-Party", gutschein:"party" }
 ];
 
@@ -479,7 +480,7 @@ document.getElementById("ofs").innerHTML=ANGEBOTE.map(o=>`
     ${o.tag?`<span class="tag">${esc(o.tag)}</span>`:''}
     <h3>${esc(o.titel)}</h3><p class="sub">${esc(o.sub)}</p>
     <div class="pr">${o.preise.map(p=>`<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div>`).join("")}</div>
-    <ul>${o.punkte.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <ul>${o.punkte.map(x=>x.startsWith("!")?`<li><b>${esc(x.slice(1))}</b></li>`:`<li>${esc(x)}</li>`).join("")}</ul>
     <button type="button" class="btn" data-g="${esc(o.gutschein||"")}">${esc(o.knopf)}</button>
   </article>`).join("");
 document.getElementById("ofnote").textContent=HINWEIS;
