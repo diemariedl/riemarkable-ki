@@ -237,14 +237,14 @@ footer{padding:24px max(5vw,20px);font-size:16px;color:var(--soft);text-align:ce
 <section class="band ct" id="kontakt">
   <div class="in">
     <img src="logo-hell.png" alt="RIEMARKABLE">
-    <h2>Geschenkt wird Zeit. <b>Bleiben wird Können.</b></h2>
+    <h2>Mit Herz erklärt. <b>Im Alltag genutzt.</b></h2>
     <p class="lead">Fragen, Wunschtermin oder Gutschein bestellen? Ich freue mich auf deine Nachricht.</p>
     <div class="ctas">
-      <a class="btn sandb" href="mailto:wannabe@riemarkable.com?subject=KI-Workshop%20Gutschein">E-Mail schreiben</a>
+      <a class="btn sandb" href="mailto:manuela.riederer@gmx.at?subject=KI-Workshop%20Gutschein">E-Mail schreiben</a>
       <a class="btn line" href="https://wa.me/436604309465?text=Hallo%20Manuela%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20KI-Workshop!">WhatsApp</a>
       <a class="btn line" href="tel:+436604309465">Anrufen</a>
     </div>
-    <p class="addr"><b>Mag. Manuela Riederer · RIEMARKABLE</b><br>Telefon: +43 660 4309465<br>E-Mail: wannabe@riemarkable.com<br>Raum Graz &amp; Graz-Umgebung · online in ganz Österreich</p>
+    <p class="addr"><b>Mag. Manuela Riederer · RIEMARKABLE</b><br>Telefon: +43 660 4309465<br>E-Mail: manuela.riederer@gmx.at<br>Raum Graz &amp; Graz-Umgebung · online in ganz Österreich</p>
   </div>
 </section>
 <footer>© 2026 RIEMARKABLE · Manuela Riederer e.U. · Alle Preise sind Endpreise.</footer>
@@ -255,7 +255,7 @@ footer{padding:24px max(5vw,20px);font-size:16px;color:var(--soft);text-align:ce
    HIER ÄNDERN: Workshops, Angebote und Fragen.
    Einfach Text zwischen den Anführungszeichen anpassen.
    ========================================================= */
-const KONTAKT_MAIL = "wannabe@riemarkable.com";
+const KONTAKT_MAIL = "manuela.riederer@gmx.at";
 
 const WORKSHOPS = [
   { id:"start", kat:"Der Einstieg", titel:"KI-Starter: Mein erster Schritt", neu:false,
@@ -263,6 +263,11 @@ const WORKSHOPS = [
     lernen:["Warum KI nicht nur böse ist – und wo sie mir im Alltag wirklich nützt","Was KI ist und was sie nicht kann, ganz einfach erklärt","Die KI-App installieren und einrichten","Sprechen statt tippen: Fragen einfach ins Handy sagen","Die ersten Alltagsfragen stellen und Antworten prüfen"],
     bekommen:["Fertig eingerichtete App am eigenen Handy","Spickzettel „Meine 10 ersten Fragen“"],
     fuer:"Absolute Einsteiger:innen. Der ideale erste Workshop." },
+  { id:"gesundheit", kat:"Alltag", titel:"Gesundheit verstehen", neu:false,
+    pitch:"Befunde verständlich machen und gut vorbereitet zum Arzttermin gehen.",
+    lernen:["Medizinische Fachbegriffe einfach erklären lassen","Fragen für den Arztbesuch vorbereiten","Medikamenten- und Terminpläne erstellen","Wo die Grenzen sind: Die KI ersetzt keine Ärztin und keinen Arzt"],
+    bekommen:["Vorlage „Mein Arztgespräch“","Spickzettel mit Gesundheits-Prompts"],
+    fuer:"Alle, die sich vor Terminen gut vorbereiten möchten." },
   { id:"reise", kat:"Freizeit", titel:"KI für meine Reiseplanung", neu:false,
     pitch:"Vom Tagesausflug bis zum Urlaub in Italien: Die KI plant mit, du entscheidest.",
     lernen:["Ausflüge und Reisen nach eigenen Wünschen planen lassen","Tagesprogramme mit Öffi- oder Autoroute erstellen","Unterkünfte und Sehenswürdigkeiten vergleichen","Reise-Checklisten und Packlisten erstellen"],
@@ -298,11 +303,6 @@ const WORKSHOPS = [
     lernen:["Tägliche Übungen vorschlagen lassen, passend zu Alter und Beweglichkeit","Erinnerungen am Handy einrichten: Bewegen, Trinken, Pause machen","Wochenpläne für Bewegung und ausgewogene Ernährung erstellen","Rezeptideen für gesunde, einfache Küche bekommen"],
     bekommen:["Deinen persönlichen Fit-Plan am Handy","Spickzettel mit Fitness- und Ernährungs-Prompts"],
     fuer:"Alle, die fitter werden möchten, ohne Abo und ohne Studio. Bei Beschwerden vorher mit der Ärztin oder dem Arzt abklären." },
-  { id:"gesundheit", kat:"Alltag", titel:"Gesundheit verstehen", neu:false,
-    pitch:"Befunde verständlich machen und gut vorbereitet zum Arzttermin gehen.",
-    lernen:["Medizinische Fachbegriffe einfach erklären lassen","Fragen für den Arztbesuch vorbereiten","Medikamenten- und Terminpläne erstellen","Wo die Grenzen sind: Die KI ersetzt keine Ärztin und keinen Arzt"],
-    bekommen:["Vorlage „Mein Arztgespräch“","Spickzettel mit Gesundheits-Prompts"],
-    fuer:"Alle, die sich vor Terminen gut vorbereiten möchten." },
   { id:"website", kat:"Für Fortgeschrittene", titel:"Bau deine eigene Website mit KI", neu:true,
     pitch:"Eine eigene Website für Hobby, Verein, Familie oder ein kleines Business, ganz ohne Programmieren.",
     lernen:["Texte und Aufbau mit der KI entwickeln","Eine einfache Seite mit einem Baukasten erstellen","Fotos und Kontaktdaten richtig einbauen","Worauf man rechtlich achten muss (Impressum)"],
