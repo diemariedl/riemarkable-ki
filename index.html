@@ -313,6 +313,10 @@ dialog.gf::backdrop{background:rgba(28,26,25,.55)}
 .gf .acts{display:grid;gap:10px}
 .gf .acts .btn{width:100%}
 .gf .done{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sandl);font-size:16px}
+.gf .thm{display:flex;flex-wrap:wrap;gap:8px}
+.gf .thm label{margin:0;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-size:16px;min-height:44px}
+.gf .thm label:has(input:checked){border-color:var(--sand);background:var(--sandl)}
+.gf .thm input{width:18px;height:18px;margin:0;accent-color:#1c1a19}
 .gf .err{color:#a33;font-size:15px;min-height:1.2em;margin:-4px 0 8px}
 @media(max-width:520px){.gf .row{grid-template-columns:1fr}.floater{font-size:16px;padding:18px 11px}}
 </style>
@@ -327,8 +331,12 @@ dialog.gf::backdrop{background:rgba(28,26,25,.55)}
       <div class="stepper"><button type="button" id="g-minus" aria-label="Weniger">−</button><output id="g-n">1</output><button type="button" id="g-plus" aria-label="Mehr">+</button></div>
       <p class="ph" id="g-hint"></p>
     </fieldset>
+    <fieldset><legend>3. Wunsch-Themen (optional)</legend>
+      <div class="thm" id="g-thm"></div>
+      <p class="ph">Mehrere möglich. Beim 1:1 und bei der Party kombinieren wir gern zwei Themen.</p>
+    </fieldset>
     <div class="sum"><div>Gesamt<small id="g-sumnote">Endpreis</small></div><b id="g-sum">0 €</b></div>
-    <fieldset><legend>3. Deine Angaben</legend>
+    <fieldset><legend>4. Deine Angaben</legend>
       <div class="row"><label><span>Dein Name</span><input type="text" id="g-name" autocomplete="name"></label><label><span>Telefon</span><input type="tel" id="g-tel" autocomplete="tel"></label></div>
       <label><span>E-Mail</span><input type="email" id="g-mail" autocomplete="email"></label>
       <label><span>Für wen ist der Gutschein? (Name, optional)</span><input type="text" id="g-fuer"></label>
@@ -480,6 +488,7 @@ document.getElementById("faqs").innerHTML=FRAGEN.map(f=>`<details><summary>${esc
 /* Gutschein-Formular */
 const dlg=document.getElementById("gf"), $=id=>document.getElementById(id);
 let gSel=GUTSCHEINE[1].id, gN=1;
+$("g-thm").innerHTML=WORKSHOPS.map(w=>`<label><input type="checkbox" value="${esc(w.titel)}">${esc(w.titel)}</label>`).join("")+`<label><input type="checkbox" value="Beschenkte:r wählt selbst">Beschenkte:r wählt selbst</label>`;
 $("g-opts").innerHTML=GUTSCHEINE.map(g=>`<label class="opt"><input type="radio" name="gs" value="${esc(g.id)}"><span><b>${esc(g.name)}</b><small>${esc(g.hinweis)}</small></span></label>`).join("");
 const cur=()=>GUTSCHEINE.find(g=>g.id===gSel)||GUTSCHEINE[0];
 const price=()=>{const g=cur();return g.preise?(g.preise[gN]||0):g.preis*gN};
@@ -496,7 +505,7 @@ function gRender(){
 }
 function gText(){
   const g=cur(),v=id=>$(id).value.trim();
-  return ["Hallo Manuela, ich möchte einen Gutschein bestellen:","","Gutschein: "+g.name,"Personen: "+gN,"Preis: "+euro(price())+(g.id==="party"?" + Fahrtkosten":""),"Gutschein als: "+v("g-form"),v("g-fuer")?"Für: "+v("g-fuer"):"","","Name: "+v("g-name"),"Telefon: "+v("g-tel"),"E-Mail: "+v("g-mail"),v("g-msg")?"Nachricht: "+v("g-msg"):"","","Danke!"].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+  return ["Hallo Manuela, ich möchte einen Gutschein bestellen:","","Gutschein: "+g.name,"Personen: "+gN,"Themen: "+([...document.querySelectorAll("#g-thm input:checked")].map(c=>c.value).join(", ")||"noch offen"),"Preis: "+euro(price())+(g.id==="party"?" + Fahrtkosten":""),"Gutschein als: "+v("g-form"),v("g-fuer")?"Für: "+v("g-fuer"):"","","Name: "+v("g-name"),"Telefon: "+v("g-tel"),"E-Mail: "+v("g-mail"),v("g-msg")?"Nachricht: "+v("g-msg"):"","","Danke!"].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
 }
 function gOpen(id){ if(id)gSel=id; $("g-done").style.display="none"; $("g-err").textContent=""; gRender(); try{dlg.showModal()}catch(e){dlg.setAttribute("open","")} }
 $("floater").addEventListener("click",()=>gOpen());
