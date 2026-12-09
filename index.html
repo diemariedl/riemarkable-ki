@@ -280,6 +280,70 @@ footer{padding:24px max(5vw,20px);font-size:16px;color:var(--soft);text-align:ce
 </section>
 <footer>© 2026 RIEMARKABLE · Manuela Riederer e.U. · Alle Preise sind Endpreise.</footer>
 
+<!-- ===== GUTSCHEIN-FORMULAR ===== -->
+<style>
+.floater{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:50;writing-mode:vertical-rl;background:#1c1a19;color:#fff;border:0;border-radius:16px 0 0 16px;padding:22px 13px;font:500 18px/1 Jost,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:-6px 8px 24px -8px rgba(0,0,0,.35)}
+.floater svg{width:22px;height:20px}
+.floater:hover{background:#2c2826}.floater:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+dialog.gf{border:0;padding:0;border-radius:26px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog.gf::backdrop{background:rgba(28,26,25,.55)}
+.gf form{padding:30px 28px 28px;overflow:auto}
+.gf .x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--sandl);color:var(--ink);font-size:26px;cursor:pointer}
+.gf h2{font-size:30px;margin-right:50px}
+.gf .sub{color:var(--soft);font-size:17px;margin-bottom:18px}
+.gf fieldset{border:0;padding:0;margin:0 0 18px}
+.gf legend,.gf label>span{display:block;font-weight:500;font-size:17px;margin-bottom:8px}
+.gf .opts{display:grid;gap:10px}
+.gf .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer}
+.gf .opt:has(input:checked){border-color:var(--sand);background:var(--sandl)}
+.gf .opt input{width:22px;height:22px;margin:3px 0 0;accent-color:#1c1a19;flex:none}
+.gf .opt b{display:block;font-weight:500}
+.gf .opt small{color:var(--soft);font-size:15px}
+.gf .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gf label{display:block;margin-bottom:14px}
+.gf input[type=text],.gf input[type=email],.gf input[type=tel],.gf textarea,.gf select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+.gf input:focus,.gf textarea:focus,.gf select:focus{outline:none;border-color:var(--sand)}
+.gf .stepper{display:flex;align-items:center;gap:10px}
+.gf .stepper button{width:50px;height:50px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.gf .stepper output{min-width:44px;text-align:center;font-size:24px;font-weight:500}
+.gf .ph{font-size:15px;color:var(--soft);margin-top:6px}
+.gf .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px;border-radius:16px;background:#1c1a19;color:#fff;margin:6px 0 18px}
+.gf .sum b{font-size:30px;font-weight:500;white-space:nowrap}
+.gf .sum small{display:block;color:#d8ccc1;font-size:14px}
+.gf .acts{display:grid;gap:10px}
+.gf .acts .btn{width:100%}
+.gf .done{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sandl);font-size:16px}
+.gf .err{color:#a33;font-size:15px;min-height:1.2em;margin:-4px 0 8px}
+@media(max-width:520px){.gf .row{grid-template-columns:1fr}.floater{font-size:16px;padding:18px 11px}}
+</style>
+<button type="button" class="floater" id="floater" aria-haspopup="dialog"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M1 1h4l5 5 5-5h4v8l-9 8-9-8z" fill="none" stroke="#d3c0af" stroke-width="2"/></svg>Gutschein bestellen</button>
+<dialog class="gf" id="gf" aria-labelledby="gf-t">
+  <form id="gform" novalidate>
+    <button type="button" class="x" id="gf-x" aria-label="Schließen">×</button>
+    <h2 id="gf-t">Gutschein bestellen</h2>
+    <p class="sub">Wähle deinen Gutschein. Ich melde mich mit den Zahlungsdaten, nach Zahlungseingang bekommst du den Gutschein.</p>
+    <fieldset><legend>1. Welcher Gutschein?</legend><div class="opts" id="g-opts"></div></fieldset>
+    <fieldset><legend>2. Für wie viele Personen?</legend>
+      <div class="stepper"><button type="button" id="g-minus" aria-label="Weniger">−</button><output id="g-n">1</output><button type="button" id="g-plus" aria-label="Mehr">+</button></div>
+      <p class="ph" id="g-hint"></p>
+    </fieldset>
+    <div class="sum"><div>Gesamt<small id="g-sumnote">Endpreis</small></div><b id="g-sum">0 €</b></div>
+    <fieldset><legend>3. Deine Angaben</legend>
+      <div class="row"><label><span>Dein Name</span><input type="text" id="g-name" autocomplete="name"></label><label><span>Telefon</span><input type="tel" id="g-tel" autocomplete="tel"></label></div>
+      <label><span>E-Mail</span><input type="email" id="g-mail" autocomplete="email"></label>
+      <label><span>Für wen ist der Gutschein? (Name, optional)</span><input type="text" id="g-fuer"></label>
+      <label><span>Gutschein als</span><select id="g-form"><option>PDF per E-Mail</option><option>Gedruckt per Post</option></select></label>
+      <label><span>Nachricht (optional)</span><textarea id="g-msg" rows="2"></textarea></label>
+    </fieldset>
+    <p class="err" id="g-err" role="alert"></p>
+    <div class="acts">
+      <button type="submit" class="btn">Per E-Mail bestellen</button>
+      <a class="btn line" id="g-wa" href="#">Per WhatsApp bestellen</a>
+    </div>
+    <p class="done" id="g-done">Dein E-Mail-Programm öffnet sich mit der fertigen Bestellung. Bitte dort noch auf <b>Senden</b> tippen. Falls sich nichts öffnet: schreib an manuela.riederer@gmx.at oder ruf an unter +43 660 4309465.</p>
+  </form>
+</dialog>
+
 <script>
 {
 /* =========================================================
@@ -345,16 +409,24 @@ const ANGEBOTE = [
   { titel:"Online in der Gruppe", sub:"Bequem von zu Hause, in kleiner Runde", tag:"",
     preise:[["49 €","pro Person"]],
     punkte:["2 Stunden live per Video","Ein Workshop-Thema nach Wahl","Kleine Gruppe, max. 8 Personen","Spickzettel als PDF","Ideal für Berufstätige und alle, die weiter weg wohnen"],
-    knopf:"Online-Platz schenken", betreff:"Gutschein Online-Workshop (49 €)" },
+    knopf:"Online-Platz schenken", betreff:"Gutschein Online-Workshop (49 €)", gutschein:"online" },
   { titel:"1:1 bei dir zu Hause", sub:"Ganz persönlich, am eigenen Handy", tag:"Weihnachts-Highlight",
     preise:[["129 €","für eine Person"],["159 €","für zwei Personen"]],
     punkte:["90 Minuten nur für dich (oder euch)","Programm frei kombinierbar","Alles direkt am eigenen Gerät eingerichtet","Persönlicher Spickzettel, groß gedruckt","Anfahrt bis 20 km inklusive"],
-    knopf:"1:1 verschenken", betreff:"Gutschein 1:1 zu Hause" },
+    knopf:"1:1 verschenken", betreff:"Gutschein 1:1 zu Hause", gutschein:"einzel" },
   { titel:"KI-Workshop-Party", sub:"Gemütlich mit Freundinnen und Freunden", tag:"",
     preise:[["39 €","pro Gast + Fahrtkosten"]],
     punkte:["2,5 Stunden bei dir zu Hause","Ab 5 Gästen, jede:r mit eigenem Handy","Die Gruppe wählt das Thema","Gastgeber:in ab 7 Gästen gratis","Ideal für Geburtstage, Kränzchen und Pensionistentreffen"],
-    knopf:"Party anfragen", betreff:"Anfrage KI-Workshop-Party" }
+    knopf:"Party anfragen", betreff:"Anfrage KI-Workshop-Party", gutschein:"party" }
 ];
+
+/* Gutschein-Formular: Preise und Personenzahl */
+const GUTSCHEINE = [
+  { id:"online", name:"Online in der Gruppe (2 Std.)", preis:49, proPerson:true, min:1, max:8, hinweis:"Preis pro Person" },
+  { id:"einzel", name:"1:1 zu Hause (90 Min.)", preise:{1:129, 2:159}, min:1, max:2, hinweis:"129 € für eine Person, 159 € für zwei" },
+  { id:"party",  name:"KI-Workshop-Party (2,5 Std.)", preis:39, proPerson:true, min:5, max:15, hinweis:"Preis pro Gast, zuzüglich Fahrtkosten. Ab 7 Gästen ist die Gastgeberin oder der Gastgeber gratis dabei." }
+];
+const WHATSAPP = "436604309465";
 const HINWEIS = "Alle Preise sind Endpreise. Beim 1:1 ist die Anfahrt bis 20 km inklusive, darüber 0,50 € pro km. Bei der Party verrechne ich die Fahrtkosten mit 0,50 € pro km. Gutscheine sind 12 Monate gültig.";
 
 const FRAGEN = [
@@ -400,10 +472,48 @@ document.getElementById("ofs").innerHTML=ANGEBOTE.map(o=>`
     <h3>${esc(o.titel)}</h3><p class="sub">${esc(o.sub)}</p>
     <div class="pr">${o.preise.map(p=>`<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div>`).join("")}</div>
     <ul>${o.punkte.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-    <a class="btn" href="${esc(mail(o.betreff))}">${esc(o.knopf)}</a>
+    <button type="button" class="btn" data-g="${esc(o.gutschein||"")}">${esc(o.knopf)}</button>
   </article>`).join("");
 document.getElementById("ofnote").textContent=HINWEIS;
 document.getElementById("faqs").innerHTML=FRAGEN.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+/* Gutschein-Formular */
+const dlg=document.getElementById("gf"), $=id=>document.getElementById(id);
+let gSel=GUTSCHEINE[1].id, gN=1;
+$("g-opts").innerHTML=GUTSCHEINE.map(g=>`<label class="opt"><input type="radio" name="gs" value="${esc(g.id)}"><span><b>${esc(g.name)}</b><small>${esc(g.hinweis)}</small></span></label>`).join("");
+const cur=()=>GUTSCHEINE.find(g=>g.id===gSel)||GUTSCHEINE[0];
+const price=()=>{const g=cur();return g.preise?(g.preise[gN]||0):g.preis*gN};
+const euro=v=>v.toLocaleString("de-AT")+" €";
+function gRender(){
+  const g=cur(); gN=Math.min(g.max,Math.max(g.min,gN));
+  document.querySelectorAll('#g-opts input').forEach(r=>r.checked=r.value===gSel);
+  $("g-n").textContent=gN;
+  $("g-minus").disabled=gN<=g.min; $("g-plus").disabled=gN>=g.max;
+  $("g-hint").textContent=g.id==="party"?(gN>=7?"Ab 7 Gästen: Gastgeber:in gratis dabei.":"Mindestens "+g.min+" Personen. Ab 7 Gästen ist die Gastgeber:in gratis."):(g.id==="einzel"?"1 oder 2 Personen":"Bis zu "+g.max+" Personen");
+  $("g-sum").textContent=euro(price());
+  $("g-sumnote").textContent=g.id==="party"?"Endpreis, zuzüglich Fahrtkosten":"Endpreis";
+  $("g-wa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(gText());
+}
+function gText(){
+  const g=cur(),v=id=>$(id).value.trim();
+  return ["Hallo Manuela, ich möchte einen Gutschein bestellen:","","Gutschein: "+g.name,"Personen: "+gN,"Preis: "+euro(price())+(g.id==="party"?" + Fahrtkosten":""),"Gutschein als: "+v("g-form"),v("g-fuer")?"Für: "+v("g-fuer"):"","","Name: "+v("g-name"),"Telefon: "+v("g-tel"),"E-Mail: "+v("g-mail"),v("g-msg")?"Nachricht: "+v("g-msg"):"","","Danke!"].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+}
+function gOpen(id){ if(id)gSel=id; $("g-done").style.display="none"; $("g-err").textContent=""; gRender(); try{dlg.showModal()}catch(e){dlg.setAttribute("open","")} }
+$("floater").addEventListener("click",()=>gOpen());
+document.getElementById("ofs").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)gOpen(b.dataset.g)});
+$("gf-x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("g-opts").addEventListener("change",e=>{gSel=e.target.value;gN=cur().min;gRender()});
+$("g-minus").addEventListener("click",()=>{gN--;gRender()});
+$("g-plus").addEventListener("click",()=>{gN++;gRender()});
+$("gform").addEventListener("input",gRender);
+$("gform").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!$("g-name").value.trim()||(!$("g-mail").value.trim()&&!$("g-tel").value.trim())){$("g-err").textContent="Bitte gib deinen Namen und eine E-Mail-Adresse oder Telefonnummer an.";return}
+  $("g-err").textContent="";
+  location.href="mailto:"+KONTAKT_MAIL+"?subject="+encodeURIComponent("Gutschein-Bestellung: "+cur().name)+"&body="+encodeURIComponent(gText());
+  $("g-done").style.display="block";
+});
 }
 </script>
 </body>
