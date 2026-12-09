@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Workshops für Zuhause</title>
+<meta name="claude:search" content="Angebotsseite für KI-Workshops für Einsteiger:innen und Senior:innen, mit allen Workshop-Themen im Überblick, was man lernt und was man bekommt. Darunter drei Buchungsmöglichkeiten mit Preisen: online in der Gruppe, 1:1 zu Hause und KI-Workshop-Party, dazu Gutschein-Bestellung und häufige Fragen. Heller, freundlicher Look mit Winterblau, Eukalyptus und Korallrot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ruhig, vertrauensvoll – wie eine gute Nachbarin, die geduldig erklärt
+   IDEA: ein Gutscheinheft – jede Workshop-Karte ist ein Blatt zum Verschenken
+   PICTURE: ein Smartphone mit Geschenkmasche, aus dem freundliche Sprechblasen steigen
+   COLOUR and TYPE: Weiß, Winterblau dominant, Eukalyptus als Stütze, Korallrot als Akzent; DM Serif Display + Nunito Sans, groß und gut lesbar
+   LAYOUT: Bühne oben, Leistungsband, Workshop-Katalog als Kartenraster, drei Preis-Karten, Ablauf, FAQ, Kontaktband */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a28);--ink:light-dark(#1d2633,#eef2f6);--soft:light-dark(#566170,#a9b5c3);--blue:light-dark(#22406a,#9cc0ea);--deep:#22406a;--euca:light-dark(#e6f0ec,#17302b);--eucd:#5e8f80;--coral:#e0533d;--card:light-dark(#f5f8fb,#162436);--line:light-dark(#dfe6ee,#24364b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .45em;text-wrap:balance;color:var(--blue)}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:24px}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:17px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px currentColor}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,60px)}
+.hero h1 span{color:#ffc9bd}
+.hero .lead{color:#d7e2ef}
+.badge{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:15px;padding:7px 16px;border-radius:999px;margin-bottom:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hook{display:inline-block;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:#fff;border-left:4px solid var(--coral);padding:4px 0 4px 14px;margin:0 0 22px}
+.hero .btn.alt{color:#fff}
+.hero svg{width:100%;height:auto;max-height:440px;display:block}
+.float{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero svg{max-height:300px}}
+</style>
+<header class="band hero">
+  <div class="in">
+    <div>
+      <div class="badge">Weihnachtsgutschein · bis 20.12. bestellen</div>
+      <h1>KI verstehen, <span>ganz in Ruhe</span>, am eigenen Handy</h1>
+      <p class="lead">Workshops für alle, die KI privat nutzen möchten, sich aber noch nicht drübertrauen. Ohne Fachchinesisch, mit viel Geduld: online, bei dir zu Hause oder als Workshop-Party mit Freund:innen.</p>
+      <p class="hook">Spar dir teure App-Abos – baus dir selbst!</p>
+      <div class="ctas"><a class="btn" href="#angebote">Preise &amp; Gutscheine</a><a class="btn alt" href="#workshops">Alle Workshops ansehen</a></div>
+    </div>
+    <svg viewBox="0 0 400 420" role="img" aria-label="Smartphone mit Geschenkmasche und Sprechblasen">
+      <defs>
+        <linearGradient id="ph" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset="1" stop-color="#cfdbea"/></linearGradient>
+        <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#f06a55"/><stop offset="1" stop-color="#c8402c"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="398" rx="130" ry="14" fill="#000" opacity=".22"/>
+      <g class="float">
+        <rect x="112" y="70" width="176" height="316" rx="30" fill="#0f1f35"/>
+        <rect x="122" y="82" width="156" height="292" rx="22" fill="url(#ph)"/>
+        <rect x="134" y="104" width="104" height="38" rx="14" fill="#fff"/>
+        <rect x="146" y="117" width="74" height="6" rx="3" fill="#9fb3c9"/><rect x="146" y="128" width="50" height="6" rx="3" fill="#9fb3c9"/>
+        <rect x="160" y="154" width="106" height="52" rx="14" fill="#5e8f80"/>
+        <rect x="172" y="168" width="80" height="6" rx="3" fill="#e6f0ec"/><rect x="172" y="179" width="66" height="6" rx="3" fill="#e6f0ec"/><rect x="172" y="190" width="42" height="6" rx="3" fill="#e6f0ec"/>
+        <rect x="134" y="218" width="96" height="38" rx="14" fill="#fff"/>
+        <rect x="146" y="231" width="64" height="6" rx="3" fill="#9fb3c9"/><rect x="146" y="242" width="40" height="6" rx="3" fill="#9fb3c9"/>
+        <rect x="134" y="336" width="132" height="26" rx="13" fill="#fff" stroke="#c3d0de"/>
+        <circle cx="250" cy="349" r="8" fill="#e0533d"/>
+        <rect x="112" y="268" width="176" height="26" fill="url(#rb)"/>
+        <rect x="186" y="70" width="28" height="316" fill="url(#rb)"/>
+        <path d="M200 268c-30-40-78-36-70-6 6 22 46 18 70 6z" fill="#e0533d"/><path d="M200 268c30-40 78-36 70-6-6 22-46 18-70 6z" fill="#c8402c"/>
+        <path d="M200 268l-26 48 14-2 8 12 4-58z" fill="#c8402c"/><path d="M200 268l26 48-14-2-8 12-4-58z" fill="#e0533d"/>
+        <circle cx="200" cy="270" r="12" fill="#f06a55"/>
+      </g>
+      <g opacity=".95">
+        <rect x="18" y="46" width="98" height="46" rx="16" fill="#ffffff"/><path d="M90 92l14 16 0-16z" fill="#fff"/>
+        <text x="67" y="76" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="17" fill="#22406a">Urlaub?</text>
+        <rect x="292" y="120" width="96" height="46" rx="16" fill="#e6f0ec"/><path d="M300 166l-12 16 22-16z" fill="#e6f0ec"/>
+        <text x="340" y="150" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="17" fill="#2f5a4e">Angebote</text>
+        <rect x="14" y="300" width="88" height="46" rx="16" fill="#ffc9bd"/><path d="M90 300l18-12-4 14z" fill="#ffc9bd"/>
+        <text x="58" y="330" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="17" fill="#7a2416">Formular</text>
+        <circle cx="330" cy="40" r="5" fill="#ffc9bd"/><circle cx="356" cy="64" r="3" fill="#fff"/><circle cx="40" cy="200" r="4" fill="#fff"/><circle cx="368" cy="300" r="5" fill="#9cc0ea"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- ===== IMMER INKLUSIVE ===== -->
+<style>
+.inc{background:var(--euca)}
+.inc ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.inc li{background:var(--bg);border-radius:18px;padding:22px}
+.inc li b{display:block;font-size:18px;color:var(--blue);margin-bottom:4px}
+.inc li span{color:var(--soft);font-size:16px}
+@media(max-width:860px){.inc ul{grid-template-columns:1fr 1fr}}@media(max-width:560px){.inc ul{grid-template-columns:1fr}}
+</style>
+<section class="band inc">
+  <div class="in">
+    <h2>Das bekommst du bei jedem Workshop</h2>
+    <p class="lead">Egal welches Thema und welche Variante: Diese Leistungen sind immer dabei.</p>
+    <ul>
+      <li><b>Lernen am eigenen Gerät</b><span>Wir richten alles direkt auf deinem Handy oder Tablet ein, damit es danach auch zu Hause klappt.</span></li>
+      <li><b>Persönlicher Spickzettel</b><span>Die wichtigsten Schritte und fertigen Fragen (Prompts) zum Abschreiben, groß gedruckt oder als PDF.</span></li>
+      <li><b>Sicherheit &amp; Datenschutz</b><span>Was man einer KI anvertrauen darf und was nicht. Dieser Teil ist in jedem Workshop fix eingeplant.</span></li>
+      <li><b>Dein Tempo</b><span>Jede Frage ist willkommen, wir wiederholen so oft wie nötig. Niemand muss sich genieren.</span></li>
+      <li><b>Kostenlose Werkzeuge</b><span>Wir arbeiten mit Gratis-Versionen. Spar dir teure App-Abos, denn mit KI baust du dir vieles selbst.</span></li>
+      <li><b>Rückfragen danach</b><span>Hakt es zu Hause? Eine Woche lang kannst du mir kurze Fragen per WhatsApp schicken.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== WORKSHOPS ===== -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--blue)}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;position:relative;scroll-margin-top:20px}
+.w:before{content:"";position:absolute;left:24px;right:24px;top:-1px;border-top:3px dashed var(--line)}
+.w .k{font-size:14px;font-weight:800;color:var(--eucd);margin-bottom:6px}
+.w h3{margin-bottom:.3em}
+.w .pitch{color:var(--soft);font-size:16px}
+.w h4{margin:14px 0 6px;font-size:15px;color:var(--blue)}
+.w ul{margin:0;padding-left:20px;font-size:16px}.w li{margin-bottom:4px}
+.w .for{margin-top:auto;padding-top:16px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+.w .new{position:absolute;top:18px;right:18px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+@media(max-width:980px){.ws{grid-template-columns:1fr 1fr}}@media(max-width:620px){.ws{grid-template-columns:1fr}}
+</style>
+<section class="band" id="workshops">
+  <div class="in">
+    <h2>Alle Workshops im Überblick</h2>
+    <p class="lead">Such dir ein Thema aus oder kombiniere zwei. Beim 1:1 und bei der Party stellen wir das Programm ganz nach euren Wünschen zusammen.</p>
+    <nav class="chips" id="chips" aria-label="Workshop-Themen"></nav>
+    <div class="ws" id="ws"></div>
+  </div>
+</section>
+
+<!-- ===== ANGEBOTE ===== -->
+<style>
+.of{background:var(--deep);color:#fff}
+.of h2{color:#fff}.of .lead{color:#d7e2ef}
+.ofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;align-items:stretch}
+.o{background:#fff;color:#1d2633;border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.o.top{box-shadow:0 0 0 4px var(--coral)}
+.o .tag{position:absolute;top:-15px;left:26px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px}
+.o h3{color:#22406a;font-size:27px}
+.o .sub{color:#566170;font-size:16px}
+.o .pr{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 18px}
+.o .pr div{white-space:nowrap}
+.o .pr b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(38px,4vw,48px);color:#c8402c;line-height:1}
+.o .pr small{display:block;font-size:14px;color:#566170;margin-top:2px}
+.o ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.o li{padding:8px 0 8px 30px;position:relative;border-top:1px solid #e7ecf2;font-size:16px}
+.o li:before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:3px solid #5e8f80;border-bottom:3px solid #5e8f80;transform:rotate(-45deg)}
+.o .btn{width:100%}
+.of .note{margin-top:26px;color:#d7e2ef;font-size:15px}
+@media(max-width:900px){.ofs{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="band of" id="angebote">
+  <div class="in">
+    <h2>Drei Möglichkeiten, ein Ziel</h2>
+    <p class="lead">Jede Variante gibt es auch als liebevoll gestalteten Gutschein, zum Ausdrucken oder per Mail. Ein ideales Geschenk für Eltern und Großeltern.</p>
+    <div class="ofs" id="ofs"></div>
+    <p class="note" id="ofnote"></p>
+  </div>
+</section>
+
+<!-- ===== ABLAUF ===== -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;counter-reset:s}
+.st{padding:24px;border-radius:20px;background:var(--euca)}
+.st:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--coral);color:#fff;font-family:"DM Serif Display",serif;font-size:26px;margin-bottom:12px}
+.st h3{font-size:22px}.st p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="gutschein">
+  <div class="in">
+    <h2>So einfach verschenkst du einen Workshop</h2>
+    <div class="steps">
+      <div class="st"><h3>Variante wählen</h3><p>Online, 1:1 zu Hause, als Paar oder als Party. Melde dich per Mail, WhatsApp oder Telefon.</p></div>
+      <div class="st"><h3>Gutschein erhalten</h3><p>Du bekommst ihn rechtzeitig vor Weihnachten, als PDF oder gedruckt. Bezahlt wird per Überweisung.</p></div>
+      <div class="st"><h3>Termin ausmachen</h3><p>Die Beschenkten melden sich bei mir, und wir finden gemeinsam einen passenden Termin. Der Gutschein ist 12 Monate gültig.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<style>
+.faq{background:var(--card)}
+.faq .in{max-width:820px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 22px;font-weight:800;color:var(--blue);position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:22px;top:12px;font-size:28px;color:var(--coral);font-weight:400}
+details[open] summary:after{content:"–"}
+details p{padding:0 22px 18px;margin:0;color:var(--soft)}
+</style>
+<section class="band faq" id="faq">
+  <div class="in">
+    <h2>Häufige Fragen</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<style>
+.ct{background:var(--deep);color:#fff;text-align:center}
+.ct h2{color:#fff}.ct .lead{color:#d7e2ef;margin:0 auto 26px}
+.ct .ctas{justify-content:center}
+.ct .btn.alt{color:#fff}
+.ct .addr{margin-top:22px;color:#d7e2ef;font-size:16px}
+.ct .addr b{color:#fff}
+footer{padding:22px max(5vw,18px);font-size:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band ct" id="kontakt">
+  <div class="in">
+    <h2>Geschenkt wird Zeit. Bleiben wird Können.</h2>
+    <p class="lead">Fragen, Wunschtermin oder Gutschein bestellen? Ich freue mich auf deine Nachricht.</p>
+    <div class="ctas">
+      <a class="btn" id="mailbtn" href="mailto:wannabe@riemarkable.com?subject=KI-Workshop%20Gutschein">E-Mail schreiben</a>
+      <a class="btn alt" href="https://wa.me/436604309465?text=Hallo%20Manuela%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20KI-Workshop!">WhatsApp</a>
+      <a class="btn alt" href="tel:+436604309465">Anrufen</a>
+    </div>
+    <p class="addr"><b>Mag. Manuela Riederer · RIEMARKABLE</b><br>wannabe@riemarkable.com · +43 660 4309465<br>Raum Graz &amp; Graz-Umgebung · online in ganz Österreich</p>
+  </div>
+</section>
+<footer>© 2026 RIEMARKABLE · Manuela Riederer e.U. · Alle Preise sind Endpreise.</footer>
+
+<script>
+{
+/* =========================================================
+   HIER ÄNDERN: Workshops, Angebote und Fragen.
+   Einfach Text zwischen den Anführungszeichen anpassen.
+   ========================================================= */
+const KONTAKT_MAIL = "wannabe@riemarkable.com";
+
+const WORKSHOPS = [
+  { id:"start", kat:"Der Einstieg", titel:"KI-Starter: Mein erster Schritt", neu:false,
+    pitch:"Für alle, die bei null anfangen. Danach ist die KI kein Rätsel mehr, sondern ein Helfer.",
+    lernen:["Was KI ist und was sie nicht kann, ganz einfach erklärt","Die KI-App installieren und einrichten","Sprechen statt tippen: Fragen einfach ins Handy sagen","Die ersten Alltagsfragen stellen und Antworten prüfen"],
+    bekommen:["Fertig eingerichtete App am eigenen Handy","Spickzettel „Meine 10 ersten Fragen“"],
+    fuer:"Absolute Einsteiger:innen. Der ideale erste Workshop." },
+  { id:"reise", kat:"Freizeit", titel:"KI für meine Reiseplanung", neu:false,
+    pitch:"Vom Tagesausflug bis zum Urlaub in Italien: Die KI plant mit, du entscheidest.",
+    lernen:["Ausflüge und Reisen nach eigenen Wünschen planen lassen","Tagesprogramme mit Öffi- oder Autoroute erstellen","Unterkünfte und Sehenswürdigkeiten vergleichen","Reise-Checklisten und Packlisten erstellen"],
+    bekommen:["Eine fertig geplante Beispielreise","Spickzettel mit Reise-Prompts"],
+    fuer:"Alle, die gerne unterwegs sind, ob mit Bahn, Bus oder Auto." },
+  { id:"schnaeppchen", kat:"Geld sparen", titel:"Schnäppchen in meiner Umgebung", neu:false,
+    pitch:"Aktionen von Hofer, Billa, Spar, Lidl & Co. clever nutzen und den Einkauf planen.",
+    lernen:["Aktuelle Flugblätter und Aktionen am Handy finden","Mit der KI Angebote vergleichen und sortieren","Aus den Angeboten einen Wochenplan und eine Einkaufsliste machen","Rezepte passend zu dem, was gerade günstig ist"],
+    bekommen:["Die passenden Apps eingerichtet","Spickzettel „Mein Spar-Wochenplan“"],
+    fuer:"Alle, die beim Einkaufen sparen und weniger wegwerfen möchten." },
+  { id:"behoerde", kat:"Alltag", titel:"Behördenwege mit KI", neu:false,
+    pitch:"Amtsdeutsch verstehen und Erledigungen online machen, ohne Angst vor Fehlern.",
+    lernen:["Briefe von Ämtern in einfache Worte übersetzen lassen","Formulare Schritt für Schritt verstehen","Überblick über Online-Wege (z. B. oesterreich.gv.at, ID Austria)","Was man nie in eine KI eintippt (Nummern, Passwörter, Codes)"],
+    bekommen:["Spickzettel „Amtsdeutsch übersetzen“","Checkliste für sichere Online-Erledigungen"],
+    fuer:"Alle, denen Amtspost Kopfzerbrechen macht." },
+  { id:"sicher", kat:"Sicherheit", titel:"Sicher im Netz: Betrug erkennen", neu:false,
+    pitch:"Fake-SMS, falsche Anrufe, Enkeltrick 2.0: Lernen, worauf man achten muss.",
+    lernen:["Typische Betrugsmaschen erkennen (SMS, Mail, WhatsApp)","Wie Betrüger heute mit KI-Stimmen und Fake-Bildern arbeiten","Verdächtige Nachrichten mit der KI prüfen lassen","Ein Familien-Codewort und klare Regeln vereinbaren"],
+    bekommen:["Notfall-Karte „Was tun bei Verdacht?“","Mehr Sicherheit für die ganze Familie"],
+    fuer:"Alle, die online sind, besonders wichtig für Eltern und Großeltern." },
+  { id:"schreiben", kat:"Kommunikation", titel:"Schreiben mit KI", neu:false,
+    pitch:"Glückwünsche, Gedichte, Beschwerden und Briefe in Minuten formuliert.",
+    lernen:["Persönliche Glückwünsche und Gedichte schreiben lassen","Höfliche Beschwerden und Anfragen formulieren","Texte kürzen, verbessern oder freundlicher machen","Den eigenen Ton behalten: KI als Helferin, nicht als Ersatz"],
+    bekommen:["Vorlagen für die häufigsten Anlässe","Spickzettel mit Schreib-Prompts"],
+    fuer:"Alle, die gerne schreiben oder sich dabei schwertun." },
+  { id:"geschichte", kat:"Erinnerungen", titel:"Meine Geschichte", neu:false,
+    pitch:"Die eigene Biografie und die schönsten Fotos festhalten, einfach und ganz ohne Fachwissen.",
+    lernen:["Im Gespräch mit der KI die eigene Lebensgeschichte erzählen, die KI schreibt mit","Erinnerungen ordnen: Kindheit, Familie, Beruf, besondere Momente","Alte Fotos verbessern, sortieren und beschriften","Daraus ein Fotobuch oder eine Familienchronik für Kinder und Enkel machen"],
+    bekommen:["Das erste Kapitel deiner Biografie","Spickzettel „Meine Geschichte erzählen“ mit Fragen, die Erinnerungen wecken"],
+    fuer:"Alle, die ihre Geschichte bewahren und weitergeben möchten." },
+  { id:"fit", kat:"Gesundheit & Bewegung", titel:"Fit mit KI", neu:true,
+    pitch:"Spar dir teure App-Abos – baus dir selbst!",
+    lernen:["Tägliche Übungen vorschlagen lassen, passend zu Alter und Beweglichkeit","Erinnerungen am Handy einrichten: Bewegen, Trinken, Pause machen","Wochenpläne für Bewegung und ausgewogene Ernährung erstellen","Rezeptideen für gesunde, einfache Küche bekommen"],
+    bekommen:["Deinen persönlichen Fit-Plan am Handy","Spickzettel mit Fitness- und Ernährungs-Prompts"],
+    fuer:"Alle, die fitter werden möchten, ohne Abo und ohne Studio. Bei Beschwerden vorher mit der Ärztin oder dem Arzt abklären." },
+  { id:"gesundheit", kat:"Alltag", titel:"Gesundheit verstehen", neu:false,
+    pitch:"Befunde verständlich machen und gut vorbereitet zum Arzttermin gehen.",
+    lernen:["Medizinische Fachbegriffe einfach erklären lassen","Fragen für den Arztbesuch vorbereiten","Medikamenten- und Terminpläne erstellen","Wo die Grenzen sind: Die KI ersetzt keine Ärztin und keinen Arzt"],
+    bekommen:["Vorlage „Mein Arztgespräch“","Spickzettel mit Gesundheits-Prompts"],
+    fuer:"Alle, die sich vor Terminen gut vorbereiten möchten." },
+  { id:"website", kat:"Kreativ", titel:"Meine eigene Website mit KI", neu:true,
+    pitch:"Eine kleine Website für Hobby, Verein oder Familie, ganz ohne Programmieren.",
+    lernen:["Texte und Aufbau mit der KI entwickeln","Eine einfache Seite mit einem Baukasten erstellen","Fotos und Kontaktdaten richtig einbauen","Worauf man rechtlich achten muss (Impressum)"],
+    bekommen:["Den Entwurf deiner eigenen Website","Checkliste „Website online stellen“"],
+    fuer:"Alle mit einem Hobby, einem Verein oder einer Idee, die gezeigt werden soll." }
+];
+
+const ANGEBOTE = [
+  { titel:"Online in der Gruppe", sub:"Bequem von zu Hause, in kleiner Runde", tag:"",
+    preise:[["49 €","pro Person"]],
+    punkte:["2 Stunden live per Video","Ein Workshop-Thema nach Wahl","Kleine Gruppe, max. 8 Personen","Spickzettel als PDF","Ideal, wenn die Eltern weiter weg wohnen"],
+    knopf:"Online-Platz schenken", betreff:"Gutschein Online-Workshop (49 €)" },
+  { titel:"1:1 bei dir zu Hause", sub:"Ganz persönlich, am eigenen Handy", tag:"Weihnachts-Highlight",
+    preise:[["119 €","Einzelperson"],["149 €","Paar-Paket für zwei"]],
+    punkte:["90 Minuten nur für dich (oder euch)","Programm frei kombinierbar","Alles direkt am eigenen Gerät eingerichtet","Persönlicher Spickzettel, groß gedruckt","Anfahrt bis 20 km inklusive"],
+    knopf:"1:1 verschenken", betreff:"Gutschein 1:1 zu Hause" },
+  { titel:"KI-Workshop-Party", sub:"Gemütlich mit Freundinnen und Freunden", tag:"",
+    preise:[["39 €","pro Gast"]],
+    punkte:["2,5 Stunden bei der Gastgeberin","5 bis 8 Gäste, jede:r mit eigenem Handy","Die Gruppe wählt das Thema","Gastgeberin ab 6 Gästen gratis","Ideal für Geburtstage, Kränzchen und Pensionistentreffen"],
+    knopf:"Party anfragen", betreff:"Anfrage KI-Workshop-Party" }
+];
+const HINWEIS = "Alle Preise sind Endpreise. Für Hausbesuche und Partys über 20 km verrechne ich 0,50 € pro km. Gutscheine sind 12 Monate gültig.";
+
+const FRAGEN = [
+  ["Braucht man Vorkenntnisse?","Nein, überhaupt nicht. Wer ein Smartphone ein- und ausschalten kann, ist genau richtig."],
+  ["Welches Gerät wird benötigt?","Das eigene Smartphone oder Tablet, egal ob Android oder iPhone. Für den Online-Workshop zusätzlich am besten ein Laptop oder Tablet für das Video."],
+  ["Kostet die KI-App etwas?","Nein. Wir arbeiten mit kostenlosen Versionen. Wenn es sinnvoll ist, erkläre ich ehrlich, was eine bezahlte Version bringt."],
+  ["Kann ich mehrere Themen kombinieren?","Ja. Beim 1:1 und bei der Party stellen wir das Programm nach euren Wünschen zusammen, zum Beispiel KI-Starter plus Reiseplanung."],
+  ["Wie läuft die Workshop-Party ab?","Du lädst 5 bis 8 Gäste zu dir nach Hause ein, ich bringe das Wissen mit. Wir lernen gemeinsam, lachen viel, und alle gehen mit einem neuen Können heim. Ab 6 Gästen bist du als Gastgeberin gratis dabei."],
+  ["Wie bezahle ich den Gutschein?","Per Überweisung. Nach Zahlungseingang bekommst du den Gutschein als PDF oder gedruckt per Post."],
+  ["Wohin kommst du?","Im Raum Graz und Graz-Umgebung. Die Anfahrt bis 20 km ist inklusive, darüber verrechne ich 0,50 € pro km. Online geht es von überall."]
+];
+
+/* ===== ab hier nichts ändern ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mail=b=>"mailto:"+KONTAKT_MAIL+"?subject="+encodeURIComponent(b)+"&body="+encodeURIComponent("Hallo Manuela,\n\nich interessiere mich für: "+b+"\n\nMein Name:\nFür wen:\nOrt:\nGutschein per Mail oder gedruckt:\n\nDanke!");
+
+document.getElementById("chips").innerHTML=WORKSHOPS.map(w=>`<a href="#w-${esc(w.id)}">${esc(w.titel.split(":")[0])}</a>`).join("");
+document.getElementById("ws").innerHTML=WORKSHOPS.map(w=>`
+  <article class="w" id="w-${esc(w.id)}">
+    ${w.neu?'<span class="new">Neu</span>':''}
+    <div class="k">${esc(w.kat)}</div>
+    <h3>${esc(w.titel)}</h3>
+    <p class="pitch">${esc(w.pitch)}</p>
+    <h4>Das lernst du</h4><ul>${w.lernen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>Das nimmst du mit</h4><ul>${w.bekommen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="for"><b>Ideal für:</b> ${esc(w.fuer)}</p>
+  </article>`).join("");
+document.getElementById("ofs").innerHTML=ANGEBOTE.map(o=>`
+  <article class="o${o.tag?' top':''}">
+    ${o.tag?`<span class="tag">${esc(o.tag)}</span>`:''}
+    <h3>${esc(o.titel)}</h3><p class="sub">${esc(o.sub)}</p>
+    <div class="pr">${o.preise.map(p=>`<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div>`).join("")}</div>
+    <ul>${o.punkte.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <a class="btn" href="${esc(mail(o.betreff))}">${esc(o.knopf)}</a>
+  </article>`).join("");
+document.getElementById("ofnote").textContent=HINWEIS;
+document.getElementById("faqs").innerHTML=FRAGEN.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
