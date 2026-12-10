@@ -13,8 +13,8 @@
    PICTURE: Smartphone mit Geschenkmasche in einem großen Sand-Herz, rundherum Symbole des Alltags
    COLOUR and TYPE: Weiß, Sand (Logofarbe) als Fläche, Schwarz für Kontrast und Knöpfe; Jost – geometrisch wie das Logo, groß gesetzt
    LAYOUT: Kopfzeile mit Logo, sandfarbene Bühne, ruhige Bänder Weiß/Sand, schwarze Highlight-Karte, Abschluss in Schwarz mit hellem Logo */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161413);--sandl:light-dark(#f5eee7,#211d1a);--sand:#d3c0af;--ink:light-dark(#1c1a19,#f5eee7);--soft:light-dark(#5e5650,#c9bdb2);--brown:light-dark(#8a6c52,#d3c0af);--card:light-dark(#ffffff,#1e1b19);--line:light-dark(#e8ddd3,#332d29);--black:#1c1a19}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#161413);--sandl:light-dark(#f5eee7,#211d1a);--sand:#d3c0af;--ink:light-dark(#1c1a19,#f5eee7);--soft:light-dark(#5e5650,#c9bdb2);--brown:light-dark(#8a6c52,#d3c0af);--card:light-dark(#ffffff,#1e1b19);--line:light-dark(#e8ddd3,#332d29);--black:#1c1a19}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:500;line-height:1.1;margin:0 0 .45em;text-wrap:balance;color:var(--ink);letter-spacing:-.01em}
@@ -28,8 +28,8 @@ p{margin:0 0 1em}a{color:var(--ink)}
 .btn.sandb{background:var(--sand);color:#1c1a19}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 img.logo-dark{display:none!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.logo-light{display:none!important}:root:not([data-theme=light]) img.logo-dark{display:block!important}}
-:root[data-theme=dark] img.logo-light{display:none!important}:root[data-theme=dark] img.logo-dark{display:block!important}
+
+
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -103,8 +103,7 @@ html{scroll-behavior:smooth}
 .wc p{color:var(--soft);font-size:18px}
 .wc .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
 .wc .go a{font-size:16px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--sandl);min-height:44px;display:inline-flex;align-items:center}
-.wc.fam{background:#1c1a19;color:#fff;border-color:#1c1a19}.wc.fam h3{color:#fff}.wc.fam p{color:#d8ccc1}.wc.fam .nr{color:var(--sand)}
-.wc.fam .go a{background:var(--sand);color:#1c1a19}
+.wc.fam{background:var(--sandl);border:2px solid var(--sand)}
 @media(max-width:920px){.whos{grid-template-columns:1fr}}
 </style>
 <section class="band who" id="fuer-wen">
@@ -186,7 +185,7 @@ html{scroll-behavior:smooth}
 .w .new{position:absolute;top:26px;right:26px;background:var(--sand);color:#1c1a19;font-size:15px;font-weight:500;padding:4px 14px;border-radius:999px}
 @media(max-width:780px){.ws{grid-template-columns:1fr}}
 </style>
-<section class="band sand" id="workshops">
+<section class="band" id="workshops">
   <div class="in">
     <h2>Alle Workshops im Überblick</h2>
     <p class="lead">Such dir ein Thema aus. Beim 1:1 und bei der Party stellen wir das Programm ganz nach deinen Wünschen zusammen, gern auch mit zwei Themen kombiniert.</p>
@@ -197,15 +196,11 @@ html{scroll-behavior:smooth}
 
 <!-- ===== KINDERKURSE ===== -->
 <style>
-.kids{background:#1c1a19;color:#fff}
-.kids h2{color:#fff}.kids .lead{color:#d8ccc1}
-.kids .ws .w{background:#26221f;border-color:#3a3430;box-shadow:none;color:#fff}
-.kids .ws .w h3,.kids .ws .w .for b{color:#fff}.kids .ws .w .pitch{color:#f1e8df}.kids .ws .w .for{color:#d8ccc1;border-color:#3a3430}
-.kids .ws .w .k{color:var(--sand)}.kids .ws .w h4{color:#f0d9a8}
-.kids .c0 .ic,.kids .c1 .ic{background:#d3c0af}.kids .c0 .ic svg,.kids .c1 .ic svg{stroke:#1c1a19}
-.kids .note{color:#d8ccc1}
+.kids h2 span{color:var(--brown)}
+.kids .c0 .ic,.kids .c1 .ic{background:#1c1a19}.kids .c0 .ic svg,.kids .c1 .ic svg{stroke:#d3c0af}
+.kids .note{color:var(--soft)}
 </style>
-<section class="band kids" id="kinder">
+<section class="band sand kids" id="kinder">
   <div class="in">
     <h2>Kinderkurse: KI kindgerecht erklärt</h2>
     <p class="lead">Eigene Kurse für Kinder ab ca. 8 Jahren, gemeinsam mit Mama, Papa, Oma oder Opa. Damit Kinder KI verstehen, sicher nutzen und kritisch bleiben – begleitet und mit klaren Regeln.</p>
