@@ -116,19 +116,19 @@ html{scroll-behavior:smooth}
         <div class="nr">50+ und neugierig</div>
         <h3>Du bist 50+ und möchtest KI nicht nur blind nutzen</h3>
         <p>Verstehen statt nur draufdrücken: was KI kann, wo sie sich irrt und wie du sie sicher und kritisch einsetzt.</p>
-        <div class="go"><a href="#w-start">KI-Starter</a><a href="#w-sicher">Sicher im Netz</a><a href="#w-schreiben">Schreiben mit KI</a></div>
+        <div class="go"><a href="#workshops">Alle Workshops frei wählbar</a></div>
       </div>
       <div class="wc">
         <div class="nr">In Pension</div>
         <h3>Du bist in Pension und willst dir mit KI den Alltag erleichtern</h3>
         <p>Reisen, Einkaufen, Amtswege, Gesundheit: KI als geduldige Helferin an deiner Seite, Schritt für Schritt erklärt.</p>
-        <div class="go"><a href="#w-reise">Reiseplanung</a><a href="#w-schnaeppchen">Schnäppchen</a><a href="#w-behoerde">Behördenwege</a><a href="#w-gesundheit">Gesundheit</a></div>
+        <div class="go"><a href="#workshops">Alle Workshops frei wählbar</a></div>
       </div>
       <div class="wc fam">
         <div class="nr">Für Familien</div>
         <h3>Du hast Kinder und möchtest, dass sie kontrolliert über KI aufgeklärt werden</h3>
         <p>Kindgerecht, begleitet und mit klaren Regeln: damit deine Kinder KI verstehen, sicher nutzen und kritisch bleiben.</p>
-        <div class="go"><a href="#w-kinder">KI kindgerecht erklärt</a></div>
+        <div class="go"><a href="#kinder">Zu den Kinderkursen</a></div>
       </div>
     </div>
   </div>
@@ -192,6 +192,25 @@ html{scroll-behavior:smooth}
     <p class="lead">Such dir ein Thema aus. Beim 1:1 und bei der Party stellen wir das Programm ganz nach deinen Wünschen zusammen, gern auch mit zwei Themen kombiniert.</p>
     <nav class="chips" id="chips" aria-label="Workshop-Themen"></nav>
     <div class="ws" id="ws"></div>
+  </div>
+</section>
+
+<!-- ===== KINDERKURSE ===== -->
+<style>
+.kids{background:#1c1a19;color:#fff}
+.kids h2{color:#fff}.kids .lead{color:#d8ccc1}
+.kids .ws .w{background:#26221f;border-color:#3a3430;box-shadow:none;color:#fff}
+.kids .ws .w h3,.kids .ws .w .for b{color:#fff}.kids .ws .w .pitch{color:#f1e8df}.kids .ws .w .for{color:#d8ccc1;border-color:#3a3430}
+.kids .ws .w .k{color:var(--sand)}.kids .ws .w h4{color:#f0d9a8}
+.kids .c0 .ic,.kids .c1 .ic{background:#d3c0af}.kids .c0 .ic svg,.kids .c1 .ic svg{stroke:#1c1a19}
+.kids .note{color:#d8ccc1}
+</style>
+<section class="band kids" id="kinder">
+  <div class="in">
+    <h2>Kinderkurse: KI kindgerecht erklärt</h2>
+    <p class="lead">Eigene Kurse für Kinder ab ca. 8 Jahren, gemeinsam mit Mama, Papa, Oma oder Opa. Damit Kinder KI verstehen, sicher nutzen und kritisch bleiben – begleitet und mit klaren Regeln.</p>
+    <div class="ws" id="kws" style="margin-top:30px"></div>
+    <p class="note" style="margin-top:24px">Buchbar als Familien-Workshop bei euch zu Hause, online oder als Kinder-Workshop-Party. Preise wie bei den Workshops.</p>
   </div>
 </section>
 
@@ -454,11 +473,6 @@ const WORKSHOPS = [
     lernen:["Mondphasen einfach erklärt: Neumond, Vollmond, zu- und abnehmender Mond","Deinen persönlichen Mondkalender als Erinnerung am Handy anlegen","Garten- und Pflanzarbeiten nach dem Mondkalender planen","Den Vollmond mit dem Handy schön fotografieren","Bräuche, Mythen und was die Wissenschaft dazu sagt"],
     bekommen:["Deinen persönlichen Mondkalender mit Erinnerungen am Handy","Spickzettel mit Mond-Prompts"],
     fuer:"Alle, die gern im Garten werken, nach dem Mondkalender leben oder einfach neugierig auf den Mond sind." },
-  { id:"kinder", kat:"Für Familien", titel:"KI kindgerecht erklärt", neu:true,
-    pitch:"Damit deine Kinder KI verstehen, sicher nutzen und kritisch bleiben – gemeinsam und begleitet.",
-    lernen:["Was KI ist – erklärt mit Beispielen aus der Kinderwelt","Warum KI sich irren kann und wie man Antworten prüft","Was nie in eine KI gehört: Name, Adresse, Fotos, Passwörter","Fake-Bilder und Fake-Videos erkennen","Gemeinsame Familienregeln für KI aufstellen"],
-    bekommen:["Eure Familien-KI-Regeln zum Aufhängen","Spickzettel für Eltern mit Gesprächsideen"],
-    fuer:"Eltern und Großeltern mit Kindern ab ca. 8 Jahren – Kinder und Erwachsene lernen gemeinsam." },
   { id:"website", kat:"Für Fortgeschrittene", titel:"Bau deine eigene Website mit KI", neu:true,
     pitch:"Eine eigene Website für Hobby, Verein, Familie oder ein kleines Business, ganz ohne Programmieren.",
     lernen:["Texte und Aufbau mit der KI entwickeln","Eine einfache Seite mit einem Baukasten erstellen","Fotos und Kontaktdaten richtig einbauen","Worauf man rechtlich achten muss (Impressum)"],
@@ -486,6 +500,30 @@ const GUTSCHEINE = [
   { id:"online", name:"Online in der Gruppe (2 Std.)", preis:49, proPerson:true, min:1, max:8, hinweis:"Preis pro Person" },
   { id:"einzel", name:"1:1 zu Hause (90 Min.)", preise:{1:129, 2:159}, min:1, max:2, hinweis:"129 € für eine Person, 159 € für zwei" },
   { id:"party",  name:"KI-Workshop-Party (2,5 Std.)", preis:49, proPerson:true, min:5, max:15, hinweis:"Preis pro Gast, zuzüglich Fahrtkosten. Ab 7 Gästen ist die Gastgeberin oder der Gastgeber gratis dabei." }
+];
+
+/* Kinderkurse (eigene Kurse für Kinder ab ca. 8 Jahren) */
+const KINDERKURSE = [
+  { id:"k-was-ist-ki", kat:"Kinderkurs · ab 8", titel:"Was ist KI? Einfach erklärt",
+    pitch:"Wie eine KI lernt, was sie kann und warum sie kein Mensch ist – mit Spielen und Beispielen aus der Kinderwelt.",
+    lernen:["Wie KI aus vielen Beispielen lernt – als Spiel zum Mitmachen","Was KI gut kann und wo sie Fehler macht","Warum KI keine Gefühle hat, auch wenn sie freundlich klingt","Gemeinsam mit den Eltern erste Fragen stellen"],
+    bekommen:["Urkunde „KI-Entdecker:in“","Eltern-Spickzettel mit Gesprächsideen"],
+    fuer:"Kinder ab ca. 8 Jahren mit einem Elternteil oder Großelternteil." },
+  { id:"k-echt-oder-fake", kat:"Kinderkurs · ab 9", titel:"Echt oder Fake?",
+    pitch:"Bilder, Videos und Nachrichten prüfen wie echte Detektiv:innen.",
+    lernen:["Woran man KI-Bilder und Fake-Videos erkennt","Warum nicht alles stimmt, was im Internet oder in einer KI steht","Drei Fragen, die man sich immer stellt, bevor man etwas glaubt oder teilt","Detektiv-Spiel: echte und falsche Bilder sortieren"],
+    bekommen:["Detektiv-Karte „Echt oder Fake?“","Eltern-Spickzettel"],
+    fuer:"Kinder ab ca. 9 Jahren mit einem Elternteil oder Großelternteil." },
+  { id:"k-meine-daten", kat:"Kinderkurs · ab 8", titel:"Meine Daten gehören mir",
+    pitch:"Was in eine KI darf und was nicht – und wie man sich im Netz schützt.",
+    lernen:["Was persönliche Daten sind: Name, Adresse, Schule, Fotos","Was nie in eine KI oder einen Chat gehört","Was tun, wenn jemand Fremdes schreibt oder etwas komisch ist","Unsere Familienregeln für KI und Handy"],
+    bekommen:["Familien-KI-Regeln zum Aufhängen","Notfall-Karte für Kinder"],
+    fuer:"Kinder ab ca. 8 Jahren mit einem Elternteil oder Großelternteil." },
+  { id:"k-hausaufgaben", kat:"Kinderkurs · ab 10", titel:"Lernen mit KI statt abschreiben",
+    pitch:"KI als Lernhilfe für die Schule nutzen – ehrlich, sinnvoll und mit Köpfchen.",
+    lernen:["Den Unterschied zwischen Helfen-Lassen und Abschreiben","Sich etwas erklären lassen, bis man es wirklich versteht","Sich von der KI abfragen lassen: Vokabeln, Einmaleins, Lernstoff","Antworten prüfen und eigene Gedanken behalten"],
+    bekommen:["Lernhilfe-Karte mit guten KI-Fragen für die Schule","Eltern-Spickzettel"],
+    fuer:"Schulkinder ab ca. 10 Jahren mit einem Elternteil oder Großelternteil." }
 ];
 const WHATSAPP = "436604309465";
 const HINWEIS = "Alle Preise sind Endpreise. Beim 1:1 ist die Anfahrt bis 20 km inklusive, darüber 0,50 € pro km. Bei der Party verrechne ich die Fahrtkosten mit 0,50 € pro km. Gutscheine sind 12 Monate gültig.";
@@ -529,6 +567,15 @@ document.getElementById("ws").innerHTML=WORKSHOPS.map((w,i)=>`
     <h4>Das nimmst du mit</h4><ul>${w.bekommen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <p class="for"><b>Ideal für:</b> ${esc(w.fuer)}</p>
   </article>`).join("");
+document.getElementById("kws").innerHTML=KINDERKURSE.map((w,i)=>`
+  <article class="w c${i%2}" id="w-${esc(w.id)}">
+    <div class="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.kinder}</svg></span>
+    <div><div class="k">${esc(w.kat)}</div><h3>${esc(w.titel)}</h3></div></div>
+    <p class="pitch">${esc(w.pitch)}</p>
+    <h4>Das lernen die Kinder</h4><ul>${w.lernen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>Das nehmt ihr mit</h4><ul>${w.bekommen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="for"><b>Ideal für:</b> ${esc(w.fuer)}</p>
+  </article>`).join("");
 document.getElementById("ofs").innerHTML=ANGEBOTE.map(o=>`
   <article class="o${o.tag?' top':''}">
     ${o.tag?`<span class="tag">${esc(o.tag)}</span>`:''}
@@ -543,7 +590,7 @@ document.getElementById("faqs").innerHTML=FRAGEN.map(f=>`<details><summary>${esc
 /* Gutschein-Formular */
 const dlg=document.getElementById("gf"), $=id=>document.getElementById(id);
 let gSel=GUTSCHEINE[1].id, gN=1;
-$("g-thm").innerHTML=WORKSHOPS.map(w=>`<label><input type="checkbox" value="${esc(w.titel)}">${esc(w.titel)}</label>`).join("")+`<label><input type="checkbox" value="Beschenkte:r wählt selbst">Beschenkte:r wählt selbst</label>`;
+$("g-thm").innerHTML=[...WORKSHOPS,...KINDERKURSE].map(w=>`<label><input type="checkbox" value="${esc(w.titel)}">${esc(w.titel)}</label>`).join("")+`<label><input type="checkbox" value="Beschenkte:r wählt selbst">Beschenkte:r wählt selbst</label>`;
 $("g-opts").innerHTML=GUTSCHEINE.map(g=>`<label class="opt"><input type="radio" name="gs" value="${esc(g.id)}"><span><b>${esc(g.name)}</b><small>${esc(g.hinweis)}</small></span></label>`).join("");
 const cur=()=>GUTSCHEINE.find(g=>g.id===gSel)||GUTSCHEINE[0];
 const price=()=>{const g=cur();return g.preise?(g.preise[gN]||0):g.preis*gN};
