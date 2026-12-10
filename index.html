@@ -65,7 +65,7 @@ html{scroll-behavior:smooth}
     <div>
       <div class="eyebrow"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M1 1h4l5 5 5-5h4v8l-9 8-9-8z" fill="none" stroke="#d3c0af" stroke-width="2"/></svg>Weihnachtsgutschein · bis 20.12. bestellen</div>
       <h1>KI für deinen <b>Alltag</b></h1>
-      <p class="lead">Ganz in Ruhe erklärt, am eigenen Handy und ohne Fachchinesisch. Für Senior:innen und Berufstätige, die mit KI bisher nichts zu tun hatten: online, bei dir zu Hause oder als Workshop-Party mit Freund:innen.</p>
+      <p class="lead">Ganz in Ruhe erklärt, am eigenen Handy und ohne Fachchinesisch. Für alle, die mit KI bisher nichts am Hut hatten – und für Familien, die ihre Kinder gut begleiten wollen: online, bei dir zu Hause oder als Workshop-Party mit Freund:innen.</p>
       <p class="hook">Spar dir teure App-Abos – <span>baus dir selbst!</span></p>
       <div class="ctas"><a class="btn" href="#angebote">Preise &amp; Gutscheine</a><a class="btn line" href="#workshops">Alle Workshops</a></div>
     </div>
@@ -93,6 +93,47 @@ html{scroll-behavior:smooth}
   </div>
 </header>
 
+<!-- ===== EINSTIEG: FÜR WEN ===== -->
+<style>
+.who h2{margin-bottom:.3em}
+.whos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 28px;display:flex;flex-direction:column}
+.wc .nr{font-size:15px;font-weight:600;letter-spacing:.03em;color:var(--brown);margin-bottom:10px}
+.wc h3{font-size:25px;line-height:1.2;margin-bottom:.5em}
+.wc p{color:var(--soft);font-size:18px}
+.wc .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.wc .go a{font-size:16px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--sandl);min-height:44px;display:inline-flex;align-items:center}
+.wc.fam{background:#1c1a19;color:#fff;border-color:#1c1a19}.wc.fam h3{color:#fff}.wc.fam p{color:#d8ccc1}.wc.fam .nr{color:var(--sand)}
+.wc.fam .go a{background:var(--sand);color:#1c1a19}
+@media(max-width:920px){.whos{grid-template-columns:1fr}}
+</style>
+<section class="band who" id="fuer-wen">
+  <div class="in">
+    <h2>Wo stehst du gerade?</h2>
+    <p class="lead">Such dir deinen Einstieg aus. Wir holen dich genau dort ab.</p>
+    <div class="whos">
+      <div class="wc">
+        <div class="nr">50+ und neugierig</div>
+        <h3>Du bist 50+ und möchtest KI nicht nur blind nutzen</h3>
+        <p>Verstehen statt nur draufdrücken: was KI kann, wo sie sich irrt und wie du sie sicher und kritisch einsetzt.</p>
+        <div class="go"><a href="#w-start">KI-Starter</a><a href="#w-sicher">Sicher im Netz</a><a href="#w-schreiben">Schreiben mit KI</a></div>
+      </div>
+      <div class="wc">
+        <div class="nr">In Pension</div>
+        <h3>Du bist in Pension und willst dir mit KI den Alltag erleichtern</h3>
+        <p>Reisen, Einkaufen, Amtswege, Gesundheit: KI als geduldige Helferin an deiner Seite, Schritt für Schritt erklärt.</p>
+        <div class="go"><a href="#w-reise">Reiseplanung</a><a href="#w-schnaeppchen">Schnäppchen</a><a href="#w-behoerde">Behördenwege</a><a href="#w-gesundheit">Gesundheit</a></div>
+      </div>
+      <div class="wc fam">
+        <div class="nr">Für Familien</div>
+        <h3>Du hast Kinder und möchtest, dass sie kontrolliert über KI aufgeklärt werden</h3>
+        <p>Kindgerecht, begleitet und mit klaren Regeln: damit deine Kinder KI verstehen, sicher nutzen und kritisch bleiben.</p>
+        <div class="go"><a href="#w-kinder">KI kindgerecht erklärt</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== IMMER DABEI ===== -->
 <style>
 .inc .head{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:end;margin-bottom:36px}
@@ -105,7 +146,7 @@ html{scroll-behavior:smooth}
 @media(max-width:900px){.inc ul{grid-template-columns:1fr 1fr}.inc .head{grid-template-columns:1fr}}
 @media(max-width:600px){.inc ul{grid-template-columns:1fr}.inc li{padding-right:0}}
 </style>
-<section class="band inc">
+<section class="band sand inc">
   <div class="in">
     <div class="head">
       <h2>Bei jedem Workshop dabei</h2>
@@ -413,6 +454,11 @@ const WORKSHOPS = [
     lernen:["Mondphasen einfach erklärt: Neumond, Vollmond, zu- und abnehmender Mond","Deinen persönlichen Mondkalender als Erinnerung am Handy anlegen","Garten- und Pflanzarbeiten nach dem Mondkalender planen","Den Vollmond mit dem Handy schön fotografieren","Bräuche, Mythen und was die Wissenschaft dazu sagt"],
     bekommen:["Deinen persönlichen Mondkalender mit Erinnerungen am Handy","Spickzettel mit Mond-Prompts"],
     fuer:"Alle, die gern im Garten werken, nach dem Mondkalender leben oder einfach neugierig auf den Mond sind." },
+  { id:"kinder", kat:"Für Familien", titel:"KI kindgerecht erklärt", neu:true,
+    pitch:"Damit deine Kinder KI verstehen, sicher nutzen und kritisch bleiben – gemeinsam und begleitet.",
+    lernen:["Was KI ist – erklärt mit Beispielen aus der Kinderwelt","Warum KI sich irren kann und wie man Antworten prüft","Was nie in eine KI gehört: Name, Adresse, Fotos, Passwörter","Fake-Bilder und Fake-Videos erkennen","Gemeinsame Familienregeln für KI aufstellen"],
+    bekommen:["Eure Familien-KI-Regeln zum Aufhängen","Spickzettel für Eltern mit Gesprächsideen"],
+    fuer:"Eltern und Großeltern mit Kindern ab ca. 8 Jahren – Kinder und Erwachsene lernen gemeinsam." },
   { id:"website", kat:"Für Fortgeschrittene", titel:"Bau deine eigene Website mit KI", neu:true,
     pitch:"Eine eigene Website für Hobby, Verein, Familie oder ein kleines Business, ganz ohne Programmieren.",
     lernen:["Texte und Aufbau mit der KI entwickeln","Eine einfache Seite mit einem Baukasten erstellen","Fotos und Kontaktdaten richtig einbauen","Worauf man rechtlich achten muss (Impressum)"],
@@ -470,6 +516,7 @@ const ICONS={
   gesundheit:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
   fit:'<circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M10 10l3-2 3 4 3 1M11 15l-1-5-4 2"/>',
   mond:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  kinder:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
   website:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/>'
 };
 document.getElementById("ws").innerHTML=WORKSHOPS.map((w,i)=>`
