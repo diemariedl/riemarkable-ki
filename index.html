@@ -39,6 +39,13 @@ h1 b{font-weight:600}
 .kwrap{display:flex;align-items:flex-end;gap:10px;margin:-6px 0 12px}
 .kwrap .kiki{width:118px;height:auto;flex:none}
 .kwrap .hi{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px;background:var(--sandl);border-radius:18px 18px 18px 4px;padding:8px 14px;margin-bottom:70px}
+.lic{position:relative;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#1c1a19;color:#fff;border-radius:30px;padding:34px 36px;text-decoration:none;transition:transform .15s}
+.lic:hover,.lic:focus-visible{transform:translateY(-4px);outline:3px solid var(--sand);outline-offset:3px}
+.lic .nr{font-size:15px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sand);margin-bottom:10px}
+.lic h2{font-size:clamp(26px,2.8vw,34px);font-weight:500;margin:0 0 10px;line-height:1.15}
+.lic p{margin:0;color:#d8ccc1;font-size:18px;max-width:62ch}
+.lic .go{display:inline-flex;align-items:center;min-height:56px;border-radius:999px;background:var(--sand);color:#1c1a19;font-weight:500;font-size:18px;padding:0 26px;white-space:nowrap}
+@media(max-width:900px){.lic{grid-template-columns:1fr}}
 .foot{position:relative;margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--soft);font-size:17px}
 .foot a{color:var(--ink)}
 @media(max-width:900px){.doors{grid-template-columns:1fr}.door{min-height:0}h1{margin-top:36px}header img{height:52px}}
@@ -99,6 +106,15 @@ h1 b{font-weight:600}
       <span class="go">Zu den Kinderkursen →</span>
     </a>
   </div>
+
+  <a class="lic" href="lizenz.html">
+    <div>
+      <div class="nr">Für Organisationen &amp; Trainer:innen</div>
+      <h2>Ich möchte Lizenznehmer:in werden</h2>
+      <p>Für Gemeinden, Seniorenheime, Vereine und Bildungseinrichtungen, die „KI für deinen Alltag“ ihren Mitgliedern anbieten wollen, und für Trainer:innen, die die Workshops selbst unterrichten möchten.</p>
+    </div>
+    <span class="go">Lizenz anfragen →</span>
+  </a>
 
   <div class="foot">
     <span>Mag. Manuela Riederer · RIEMARKABLE</span>
